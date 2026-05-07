@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blanchard & Dupré — Notaires Associés — Bordeaux</title>
+  <meta name="description" content="Étude notariale Blanchard & Dupré, Bordeaux. Spécialistes en immobilier, successions, droit de la famille et patrimoine depuis 1998.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            creme:     '#FAF8F3',
+            bordeaux:  { DEFAULT: '#8B3A3A', light: '#A84848', dark: '#6B2A2A' },
+            beige:     { DEFAULT: '#E8DCCA', light: '#F0E8DA', dark: '#D4C4A8' },
+            taupe:     '#F2EDE4',
+            anthracite:'#2C2C2C',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body:    ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    *, *::before, *::after { -webkit-font-smoothing: antialiased; box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #FAF8F3; scroll-behavior: smooth; }
+    body { font-family: 'Source Sans 3', system-ui, sans-serif; color: #2C2C2C; background: #FAF8F3; }
+
+    /* ── Grain overlay ──────────────────────── */
+    body::after {
+      content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.024;
+    }
+
+    /* ── SPA ────────────────────────────────── */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ── Scrollbar ──────────────────────────── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #FAF8F3; }
+    ::-webkit-scrollbar-thumb { background: #8B3A3A; }
+
+    /* ── Nav link ───────────────────────────── */
+    .nav-link { position: relative; transition: color 0.3s ease; }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: #8B3A3A;
+      transition: width 0.4s cubic-bezier(0.32,0.72,0,1);
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: #8B3A3A !important; }
+
+    /* ── Buttons ────────────────────────────── */
+    .btn-bx {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.875rem 2rem; background: #8B3A3A; color: #FAF8F3;
+      font-family: 'Source Sans 3', sans-serif; font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer;
+      transition: background 0.4s cubic-bezier(0.32,0.72,0,1), transform 0.25s ease;
+    }
+    .btn-bx:hover { background: #6B2A2A; transform: translateY(-1px); }
+    .btn-bx:active { transform: scale(0.99); }
+    .btn-bx.sm { padding: 0.6rem 1.4rem; }
+
+    .btn-ol {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.875rem 2rem; border: 1px solid #8B3A3A; color: #8B3A3A;
+      font-family: 'Source Sans 3', sans-serif; font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase; background: transparent; cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.32,0.72,0,1);
+    }
+    .btn-ol:hover { background: #8B3A3A; color: #FAF8F3; transform: translateY(-1px); }
+
+    /* ── Decorative rule ────────────────────── */
+    .rule { display: inline-block; width: 32px; height: 1px; background: #8B3A3A; flex-shrink: 0; }
+
+    /* ── Icon box ───────────────────────────── */
+    .ico { width: 44px; height: 44px; border: 1px solid #8B3A3A; display: flex; align-items: center; justify-content: center; color: #8B3A3A; flex-shrink: 0; }
+
+    /* ── Expertise cards ────────────────────── */
+    .ex-card {
+      border: 1px solid #E8DCCA; background: #FAF8F3;
+      display: flex; flex-direction: column;
+      transition: border-color 0.5s cubic-bezier(0.32,0.72,0,1), background 0.4s ease, transform 0.5s cubic-bezier(0.32,0.72,0,1);
+    }
+    .ex-card:hover { border-color: #8B3A3A; background: #F2EDE4; transform: translateY(-3px); }
+
+    /* ── Images ─────────────────────────────── */
+    .site-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(0.1) contrast(1.06) brightness(1.02); }
+
+    /* ── Form ───────────────────────────────── */
+    .f-label { display: block; font-family: 'Source Sans 3', sans-serif; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #705050; margin-bottom: 0.45rem; }
+    .f-input { width: 100%; border: 1px solid #E8DCCA; background: #FAF8F3; padding: 0.72rem 0.9rem; font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; color: #2C2C2C; outline: none; transition: border-color 0.3s ease; -webkit-appearance: none; appearance: none; }
+    .f-input:focus { border-color: #8B3A3A; }
+    textarea.f-input { resize: none; }
+
+    /* ── FAQ ────────────────────────────────── */
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.55s cubic-bezier(0.32,0.72,0,1); }
+    .faq-body.open { max-height: 320px; }
+    .faq-plus { display: inline-block; transition: transform 0.4s cubic-bezier(0.32,0.72,0,1); line-height: 1; color: #8B3A3A; font-size: 1.5rem; font-weight: 300; }
+    .faq-plus.open { transform: rotate(45deg); }
+
+    /* ── Avant/Après image overlay ──────────── */
+    .avap-wrap { position: relative; overflow: hidden; }
+    .avap-wrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 50%, rgba(44,44,44,0.45) 100%); pointer-events: none; }
+
+    /* ── Portrait ───────────────────────────── */
+    .portrait { width: 88px; height: 96px; flex-shrink: 0; overflow: hidden; }
+    .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: sepia(0.08) contrast(1.04); }
+
+    /* ── Table ──────────────────────────────── */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    /* ── Mobile nav height ──────────────────── */
+    @media (max-width: 767px) {
+      .hero-h1 { font-size: 3rem !important; line-height: 1.05 !important; }
+      .section-h1 { font-size: 2.6rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVIGATION ═══════════════════════════ -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-creme border-b border-beige" style="transition: box-shadow 0.5s ease;">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-[68px]">
+
+    <button onclick="nav('accueil')" class="text-left leading-none">
+      <div class="font-display text-xl tracking-wide text-anthracite">
+        <span class="italic font-light">Blanchard</span><span class="text-bordeaux mx-1">&amp;</span><span class="italic font-light">Dupré</span>
+      </div>
+      <div class="font-body text-[8.5px] uppercase tracking-[0.24em] text-anthracite/38 mt-0.5">Notaires Associés · Bordeaux</div>
+    </button>
+
+    <div class="hidden md:flex items-center gap-8">
+      <button onclick="nav('accueil')"    id="nl-accueil"    class="nav-link font-body text-[0.82rem] text-anthracite/60 hover:text-anthracite">Accueil</button>
+      <button onclick="nav('expertises')" id="nl-expertises" class="nav-link font-body text-[0.82rem] text-anthracite/60 hover:text-anthracite">Expertises</button>
+      <button onclick="nav('etude')"      id="nl-etude"      class="nav-link font-body text-[0.82rem] text-anthracite/60 hover:text-anthracite">L'Étude</button>
+      <button onclick="nav('tarifs')"     id="nl-tarifs"     class="nav-link font-body text-[0.82rem] text-anthracite/60 hover:text-anthracite">Tarifs</button>
+      <button onclick="nav('contact')"    class="btn-bx sm">Contact</button>
+    </div>
+
+    <button onclick="toggleMenu()" class="md:hidden p-2 flex flex-col gap-[5px] items-end" aria-label="Ouvrir le menu">
+      <span id="hb1" class="block w-6 h-px bg-bordeaux transition-all duration-300 origin-center"></span>
+      <span id="hb2" class="block w-4 h-px bg-bordeaux transition-all duration-300 origin-center"></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu — toggled by JS (no inline flex/hidden conflict) -->
+  <div id="mob-menu" class="md:hidden bg-creme border-t border-beige" style="display:none;">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col">
+      <button onclick="nav('accueil');closeMenu()"    class="font-body text-base text-left text-anthracite/70 py-3.5 border-b border-beige">Accueil</button>
+      <button onclick="nav('expertises');closeMenu()" class="font-body text-base text-left text-anthracite/70 py-3.5 border-b border-beige">Expertises</button>
+      <button onclick="nav('etude');closeMenu()"      class="font-body text-base text-left text-anthracite/70 py-3.5 border-b border-beige">L'Étude</button>
+      <button onclick="nav('tarifs');closeMenu()"     class="font-body text-base text-left text-anthracite/70 py-3.5 border-b border-beige">Tarifs & Informations</button>
+      <div class="pt-5"><button onclick="nav('contact');closeMenu()" class="btn-bx w-full">Prendre contact</button></div>
+    </div>
+  </div>
+</header>
+
+<main class="pt-[68px]">
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  PAGE 1 — ACCUEIL                                                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-accueil" class="page active">
+
+  <!-- ── Hero ───────────────────────────────────────────────────────── -->
+  <div class="min-h-[100dvh] bg-creme relative flex items-center overflow-hidden">
+    <!-- Decorative vertical lines -->
+    <div class="absolute top-0 left-[50%] w-px h-14 bg-bordeaux/15 pointer-events-none"></div>
+    <div class="absolute bottom-8 right-10 w-px h-24 bg-bordeaux/12 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 w-full py-24 lg:py-32">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+
+        <!-- Text -->
+        <div>
+          <div class="flex items-center gap-3 mb-8 reveal">
+            <span class="rule"></span>
+            <span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Fondée en 1998 · Bordeaux Centre</span>
+          </div>
+
+          <h1 class="hero-h1 font-display font-light text-anthracite mb-7 reveal" style="font-size:5rem;line-height:1.0;">
+            L'acte juste.<br>
+            <em class="text-bordeaux not-italic">Le conseil</em><br>
+            sûr.
+          </h1>
+
+          <p class="font-body text-[1.05rem] leading-relaxed text-anthracite/58 max-w-[46ch] mb-10 reveal">
+            Depuis 1998, l'Étude Blanchard&nbsp;&amp;&nbsp;Dupré accompagne les familles et les entreprises bordelaises dans leurs moments les plus importants.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-12 reveal">
+            <button onclick="nav('expertises')" class="btn-bx">Nos expertises</button>
+            <button onclick="nav('contact')"    class="btn-ol">Prendre contact</button>
+          </div>
+
+          <!-- Stats row -->
+          <div class="flex items-stretch gap-8 border-t border-beige pt-8 reveal">
+            <div>
+              <div class="font-display text-[2rem] font-light text-bordeaux leading-none">26 ans</div>
+              <div class="font-body text-[9px] uppercase tracking-[0.22em] text-anthracite/38 mt-1">D'exercice</div>
+            </div>
+            <div class="w-px bg-beige"></div>
+            <div>
+              <div class="font-display text-[2rem] font-light text-bordeaux leading-none">+4 000</div>
+              <div class="font-body text-[9px] uppercase tracking-[0.22em] text-anthracite/38 mt-1">Actes rédigés</div>
+            </div>
+            <div class="w-px bg-beige hidden sm:block"></div>
+            <div class="hidden sm:block">
+              <div class="font-display text-[2rem] font-light text-bordeaux leading-none">5</div>
+              <div class="font-body text-[9px] uppercase tracking-[0.22em] text-anthracite/38 mt-1">Collaborateurs</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image — double-bezel frame -->
+        <div class="hidden lg:block reveal">
+          <div class="border border-beige p-[7px] bg-beige/50">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img
+                src="https://images.pexels.com/photos/7504780/pexels-photo-7504780.jpeg?auto=compress&cs=tinysrgb&w=680&h=900&fit=crop"
+                alt="Notaire en consultation — Étude Blanchard & Dupré"
+                class="site-img" loading="eager"
+              >
+            </div>
+          </div>
+          <!-- Floating label -->
+          <div class="flex gap-5 mt-4">
+            <div class="border border-beige bg-creme px-5 py-3.5 flex-1 text-center">
+              <div class="font-display text-2xl font-light text-bordeaux">1998</div>
+              <div class="font-body text-[8.5px] uppercase tracking-[0.22em] text-anthracite/38 mt-0.5">Année de fondation</div>
+            </div>
+            <div class="border border-beige bg-creme px-5 py-3.5 flex-1 text-center">
+              <div class="font-display text-2xl font-light text-bordeaux">24h</div>
+              <div class="font-body text-[8.5px] uppercase tracking-[0.22em] text-anthracite/38 mt-0.5">Délai de réponse</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 3 Piliers ──────────────────────────────────────────────────── -->
+  <div class="bg-taupe border-y border-beige py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-beige">
+
+        <div class="py-10 md:py-0 md:pr-12 reveal">
+          <div class="ico mb-6">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="font-display text-[1.45rem] font-medium text-anthracite mb-2">Immobilier</h3>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed">Vente, acquisition, copropriété : sécuriser chaque transaction foncière est notre vocation première.</p>
+        </div>
+
+        <div class="py-10 md:py-0 md:px-12 reveal" style="animation-delay:.1s">
+          <div class="ico mb-6">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="font-display text-[1.45rem] font-medium text-anthracite mb-2">Famille</h3>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed">Mariage, PACS, adoption : accompagner chaque étape de la vie des familles avec discernement.</p>
+        </div>
+
+        <div class="py-10 md:py-0 md:pl-12 reveal" style="animation-delay:.2s">
+          <div class="ico mb-6">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <h3 class="font-display text-[1.45rem] font-medium text-anthracite mb-2">Patrimoine</h3>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed">Successions, donations, transmissions : construire et protéger votre héritage avec rigueur.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Avant / Après ──────────────────────────────────────────────── -->
+  <div class="bg-creme py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-4 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Notre valeur ajoutée</span></div>
+      <h2 class="font-display text-4xl lg:text-5xl font-light text-anthracite mb-14 reveal">
+        Sans notaire,<em class="italic text-bordeaux not-italic"> avec notaire</em>
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-0 border border-beige overflow-hidden reveal">
+
+        <!-- Avant -->
+        <div class="border-b md:border-b-0 md:border-r border-beige">
+          <div class="avap-wrap aspect-[16/9]">
+            <img
+              src="https://images.pexels.com/photos/7876037/pexels-photo-7876037.jpeg?auto=compress&cs=tinysrgb&w=680&h=385&fit=crop"
+              alt="Documents juridiques sans accompagnement"
+              class="site-img" loading="lazy"
+            >
+          </div>
+          <div class="bg-taupe p-8 border-t border-beige">
+            <div class="inline-block font-body text-[9px] uppercase tracking-[0.25em] text-anthracite/45 border border-beige px-3 py-1 mb-5">Sans accompagnement</div>
+            <ul class="space-y-3">
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/60 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#C0A0A0" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Risques juridiques non maîtrisés
+              </li>
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/60 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#C0A0A0" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Actes contestables, non authentifiés
+              </li>
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/60 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#C0A0A0" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Fiscalité successorale non optimisée
+              </li>
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/60 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#C0A0A0" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Délais imprévus, coûts cachés
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Après -->
+        <div>
+          <div class="avap-wrap aspect-[16/9]">
+            <img
+              src="https://images.pexels.com/photos/7820383/pexels-photo-7820383.jpeg?auto=compress&cs=tinysrgb&w=680&h=385&fit=crop"
+              alt="Signature d'acte notarial — sécurité juridique garantie"
+              class="site-img" loading="lazy"
+            >
+          </div>
+          <div class="bg-taupe p-8 border-t border-bordeaux">
+            <div class="inline-block font-body text-[9px] uppercase tracking-[0.25em] text-bordeaux border border-bordeaux/40 px-3 py-1 mb-5">Avec Blanchard &amp; Dupré</div>
+            <ul class="space-y-3">
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/75 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#8B3A3A" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Sécurité juridique absolue de l'acte
+              </li>
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/75 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#8B3A3A" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Authenticité garantie, force exécutoire
+              </li>
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/75 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#8B3A3A" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Optimisation fiscale et patrimoniale
+              </li>
+              <li class="flex gap-3 items-start font-body text-sm text-anthracite/75 leading-snug">
+                <svg class="shrink-0 mt-0.5" width="14" height="14" fill="none" stroke="#8B3A3A" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Planning clair, délais maîtrisés
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Citation ───────────────────────────────────────────────────── -->
+  <div class="bg-taupe border-y border-beige py-20">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 reveal">
+      <div class="border border-beige bg-creme p-12 lg:p-16 relative">
+        <div class="absolute top-5 left-7 font-display text-7xl text-bordeaux/12 leading-none select-none">"</div>
+        <blockquote class="font-display text-[1.55rem] lg:text-[1.9rem] font-light italic text-anthracite leading-[1.4] text-center">
+          Le notaire est le garant de la sécurité juridique<br class="hidden lg:block"> de vos actes les plus importants.
+        </blockquote>
+        <div class="flex items-center justify-center gap-4 mt-8">
+          <span class="rule"></span>
+          <span class="font-body text-[9.5px] uppercase tracking-[0.28em] text-bordeaux">Étude Blanchard &amp; Dupré</span>
+          <span class="rule"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 3 Expertises phares ────────────────────────────────────────── -->
+  <div class="bg-creme py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-wrap items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="flex items-center gap-3 mb-4 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Domaines phares</span></div>
+          <h2 class="font-display text-4xl lg:text-5xl font-light text-anthracite reveal">Nos expertises</h2>
+        </div>
+        <button onclick="nav('expertises')" class="btn-ol reveal">Voir tout →</button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="ex-card p-8 reveal">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-[1.3rem] font-medium text-anthracite mb-3">Achat &amp; vente immobilière</h3>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed mb-6 flex-1">Compromis, actes authentiques, financement : nous sécurisons chaque étape de votre projet à Bordeaux et en Gironde.</p>
+          <button onclick="nav('expertises')" class="font-body text-[0.68rem] uppercase tracking-[0.2em] text-bordeaux hover:underline self-start mt-auto">En savoir plus →</button>
+        </div>
+        <div class="ex-card p-8 reveal" style="animation-delay:.1s">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-[1.3rem] font-medium text-anthracite mb-3">Succession &amp; héritage</h3>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed mb-6 flex-1">Déclaration, partage, liquidation : un accompagnement bienveillant dans ces moments délicats, avec optimisation fiscale.</p>
+          <button onclick="nav('expertises')" class="font-body text-[0.68rem] uppercase tracking-[0.2em] text-bordeaux hover:underline self-start mt-auto">En savoir plus →</button>
+        </div>
+        <div class="ex-card p-8 reveal" style="animation-delay:.2s">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-[1.3rem] font-medium text-anthracite mb-3">Contrat de mariage &amp; PACS</h3>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed mb-6 flex-1">Régimes matrimoniaux, conventions patrimoniales : protégez votre couple avec les dispositions les mieux adaptées.</p>
+          <button onclick="nav('expertises')" class="font-body text-[0.68rem] uppercase tracking-[0.2em] text-bordeaux hover:underline self-start mt-auto">En savoir plus →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-accueil -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  PAGE 2 — EXPERTISES                                              -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-expertises" class="page">
+
+  <!-- Header avec image de fond -->
+  <div class="relative bg-anthracite overflow-hidden" style="min-height:320px;">
+    <img
+      src="https://images.pexels.com/photos/8730385/pexels-photo-8730385.jpeg?auto=compress&cs=tinysrgb&w=1400&h=400&fit=crop"
+      alt="Cabinet notarial — dossiers et actes"
+      class="absolute inset-0 w-full h-full object-cover opacity-30"
+      loading="lazy"
+    >
+    <div class="relative max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-28">
+      <div class="flex items-center gap-3 mb-5 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-beige/70">Nos savoir-faire</span></div>
+      <h1 class="section-h1 font-display font-light text-creme reveal" style="font-size:clamp(2.5rem,5.5vw,5rem);line-height:1.05;">
+        Nos domaines<br><em class="text-beige not-italic">d'expertise</em>
+      </h1>
+    </div>
+  </div>
+
+  <!-- 6 Expertises -->
+  <div class="bg-taupe py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid md:grid-cols-2 gap-5">
+
+      <div class="ex-card p-10 reveal">
+        <div class="flex gap-6 items-start">
+          <div class="ico shrink-0"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="flex flex-col flex-1">
+            <h2 class="font-display text-[1.35rem] font-medium text-anthracite mb-2">Achat et vente immobilière</h2>
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed mb-4 flex-1">Promesse, compromis, acte authentique : nous accompagnons vendeurs et acquéreurs à chaque étape, avec une attention méticuleuse aux clauses qui protègent vos intérêts.</p>
+            <span class="font-body text-[9px] uppercase tracking-[0.22em] text-bordeaux/70 border border-bordeaux/20 px-3 py-1 self-start">Délai moyen : 2 – 4 mois</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-card p-10 reveal" style="animation-delay:.08s">
+        <div class="flex gap-6 items-start">
+          <div class="ico shrink-0"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="flex flex-col flex-1">
+            <h2 class="font-display text-[1.35rem] font-medium text-anthracite mb-2">Succession et héritage</h2>
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed mb-4 flex-1">Déclaration de succession, attestation de propriété, partage amiable. Nous guidons les familles avec bienveillance, en optimisant la fiscalité successorale dans le respect de chacun.</p>
+            <span class="font-body text-[9px] uppercase tracking-[0.22em] text-bordeaux/70 border border-bordeaux/20 px-3 py-1 self-start">Délai moyen : 6 – 12 mois</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-card p-10 reveal" style="animation-delay:.12s">
+        <div class="flex gap-6 items-start">
+          <div class="ico shrink-0"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <div class="flex flex-col flex-1">
+            <h2 class="font-display text-[1.35rem] font-medium text-anthracite mb-2">Donation et transmission</h2>
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed mb-4 flex-1">Donation simple, donation-partage, don manuel : anticiper la transmission de votre patrimoine est l'une des décisions les plus sages pour sécuriser l'avenir de votre famille.</p>
+            <span class="font-body text-[9px] uppercase tracking-[0.22em] text-bordeaux/70 border border-bordeaux/20 px-3 py-1 self-start">Délai moyen : 3 – 6 semaines</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-card p-10 reveal" style="animation-delay:.16s">
+        <div class="flex gap-6 items-start">
+          <div class="ico shrink-0"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="flex flex-col flex-1">
+            <h2 class="font-display text-[1.35rem] font-medium text-anthracite mb-2">Contrat de mariage &amp; PACS</h2>
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed mb-4 flex-1">Séparation de biens, communauté universelle, PACS avec convention : nous vous conseillons le régime le plus adapté à votre situation personnelle et professionnelle.</p>
+            <span class="font-body text-[9px] uppercase tracking-[0.22em] text-bordeaux/70 border border-bordeaux/20 px-3 py-1 self-start">Délai moyen : 2 – 4 semaines</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-card p-10 reveal" style="animation-delay:.20s">
+        <div class="flex gap-6 items-start">
+          <div class="ico shrink-0"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+          <div class="flex flex-col flex-1">
+            <h2 class="font-display text-[1.35rem] font-medium text-anthracite mb-2">Création et cession d'entreprise</h2>
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed mb-4 flex-1">Statuts de société, pacte d'associés, cession de fonds de commerce ou de parts sociales : sécuriser votre projet entrepreneurial par la rigueur notariale.</p>
+            <span class="font-body text-[9px] uppercase tracking-[0.22em] text-bordeaux/70 border border-bordeaux/20 px-3 py-1 self-start">Délai moyen : 4 – 8 semaines</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-card p-10 reveal" style="animation-delay:.24s">
+        <div class="flex gap-6 items-start">
+          <div class="ico shrink-0"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="flex flex-col flex-1">
+            <h2 class="font-display text-[1.35rem] font-medium text-anthracite mb-2">Testament et planification</h2>
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed mb-4 flex-1">Testament olographe ou authentique, mandats de protection future : organisez votre avenir et protégez vos proches avec des dispositions juridiques solides et réfléchies.</p>
+            <span class="font-body text-[9px] uppercase tracking-[0.22em] text-bordeaux/70 border border-bordeaux/20 px-3 py-1 self-start">Délai moyen : 1 – 2 semaines</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bandeau CTA -->
+  <div class="bg-bordeaux py-14">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-6">
+      <div>
+        <p class="font-display text-[1.6rem] font-light italic text-creme">Besoin d'un conseil urgent&nbsp;?</p>
+        <p class="font-body text-sm text-creme/60 mt-1">Nous répondons sous 24 heures ouvrées.</p>
+      </div>
+      <button onclick="nav('contact')" class="bg-creme text-bordeaux font-body text-[0.75rem] font-semibold uppercase tracking-[0.12em] px-8 py-3.5 hover:bg-beige transition-colors duration-300">
+        Nous contacter
+      </button>
+    </div>
+  </div>
+
+</div><!-- /page-expertises -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  PAGE 3 — L'ÉTUDE                                                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-etude" class="page">
+
+  <!-- Header -->
+  <div class="bg-creme border-b border-beige py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-5 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Notre histoire</span></div>
+      <h1 class="section-h1 font-display font-light text-anthracite reveal" style="font-size:clamp(2.5rem,5.5vw,5rem);line-height:1.05;">
+        Une étude familiale<br><em class="text-bordeaux not-italic">au service des familles</em>
+      </h1>
+    </div>
+  </div>
+
+  <!-- Histoire + Valeurs -->
+  <div class="bg-creme py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 items-start">
+
+      <div class="reveal">
+        <h2 class="font-display text-3xl font-light text-anthracite mb-7">Notre histoire</h2>
+        <div class="space-y-5 font-body text-[0.95rem] text-anthracite/62 leading-relaxed">
+          <p>Fondée en 1998 par François Blanchard et Marie Dupré, deux jeunes notaires aux ambitions complémentaires, l'Étude s'est imposée en moins d'une décennie comme une référence du droit notarial bordelais. Ce qui n'était au départ qu'un cabinet de deux associés est devenu une structure solide, respectée et profondément humaine.</p>
+          <p>Notre philosophie n'a jamais varié : allier la rigueur de l'acte notarial à la chaleur d'une relation de confiance durable. Chaque client est reçu avec la même attention, qu'il s'agisse d'un primo-accédant ou d'un chef d'entreprise planifiant sa succession.</p>
+          <p>Engagés dans la modernisation de la profession, nous avons investi dans les outils numériques et la signature électronique, sans jamais sacrifier l'essentiel : le temps accordé à l'écoute et au conseil personnalisé.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="animation-delay:.14s">
+        <h2 class="font-display text-3xl font-light text-anthracite mb-8">Nos valeurs</h2>
+        <div class="divide-y divide-beige border-y border-beige">
+          <div class="flex gap-5 py-6">
+            <div class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div>
+              <h3 class="font-display text-xl font-medium text-anthracite mb-1">Confidentialité</h3>
+              <p class="font-body text-sm text-anthracite/55 leading-relaxed">Le secret professionnel est absolu. Vos informations ne quittent jamais notre étude.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 py-6">
+            <div class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <div>
+              <h3 class="font-display text-xl font-medium text-anthracite mb-1">Rigueur</h3>
+              <p class="font-body text-sm text-anthracite/55 leading-relaxed">Chaque acte est relu, vérifié et validé selon les plus hauts standards notariaux.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 py-6">
+            <div class="ico"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div>
+              <h3 class="font-display text-xl font-medium text-anthracite mb-1">Proximité</h3>
+              <p class="font-body text-sm text-anthracite/55 leading-relaxed">Un interlocuteur identifié pour chaque dossier, disponible du début à la fin.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Photo de l'étude -->
+  <div class="overflow-hidden" style="height:300px;">
+    <img
+      src="https://images.pexels.com/photos/8730758/pexels-photo-8730758.jpeg?auto=compress&cs=tinysrgb&w=1400&h=400&fit=crop"
+      alt="Intérieur de l'étude notariale — bureau et documents"
+      class="site-img" style="height:300px;object-position:center 40%;"
+      loading="lazy"
+    >
+  </div>
+
+  <!-- Notaires associés -->
+  <div class="bg-taupe py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-4 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">L'équipe dirigeante</span></div>
+      <h2 class="font-display text-4xl lg:text-5xl font-light text-anthracite mb-14 reveal">Les notaires associés</h2>
+
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-16">
+
+        <div class="reveal">
+          <div class="flex gap-5 items-start mb-5">
+            <div class="portrait border border-beige">
+              <img src="https://i.pravatar.cc/300?img=12" alt="Maître François Blanchard" loading="lazy">
+            </div>
+            <div class="pt-1">
+              <h3 class="font-display text-[1.7rem] font-medium text-anthracite leading-tight">Maître François Blanchard</h3>
+              <p class="font-body text-[0.7rem] uppercase tracking-[0.18em] text-bordeaux mt-1">Succession · Droit de la famille</p>
+            </div>
+          </div>
+          <p class="font-body text-[0.9rem] text-anthracite/60 leading-relaxed">Diplômé de l'Université de Bordeaux en 1996, François Blanchard s'est spécialisé dès ses premières années dans les successions complexes et le droit patrimonial de la famille. Reconnu pour sa pédagogie et sa disponibilité, il accompagne chaque famille avec la même attention méticuleuse, qu'il s'agisse d'une succession simple ou d'un partage international complexe.</p>
+        </div>
+
+        <div class="reveal" style="animation-delay:.12s">
+          <div class="flex gap-5 items-start mb-5">
+            <div class="portrait border border-beige">
+              <img src="https://i.pravatar.cc/300?img=47" alt="Maître Marie Dupré" loading="lazy">
+            </div>
+            <div class="pt-1">
+              <h3 class="font-display text-[1.7rem] font-medium text-anthracite leading-tight">Maître Marie Dupré</h3>
+              <p class="font-body text-[0.7rem] uppercase tracking-[0.18em] text-bordeaux mt-1">Immobilier · Droit des entreprises</p>
+            </div>
+          </div>
+          <p class="font-body text-[0.9rem] text-anthracite/60 leading-relaxed">Diplômée de Sciences Po Bordeaux et de l'École de Notariat de Paris, Marie Dupré apporte à l'étude une double expertise en droit immobilier et en droit des affaires. Sa connaissance approfondie du marché bordelais et sa capacité à anticiper les problématiques complexes font d'elle une conseillère précieuse pour les entreprises comme pour les particuliers investisseurs.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Collaboratrices -->
+  <div class="bg-creme border-t border-beige py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-4 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Notre équipe</span></div>
+      <h2 class="font-display text-4xl font-light text-anthracite mb-14 reveal">Les collaboratrices</h2>
+      <div class="grid sm:grid-cols-3 gap-10">
+
+        <div class="reveal">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-[1.25rem] font-medium text-anthracite mb-1">Sylvie Marchand</h3>
+          <p class="font-body text-[0.68rem] uppercase tracking-[0.18em] text-bordeaux mb-3">Accueil &amp; Secrétariat</p>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed">Premier visage de l'étude, Sylvie accueille et oriente chaque client avec chaleur et professionnalisme depuis quinze ans.</p>
+        </div>
+
+        <div class="reveal" style="animation-delay:.1s">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-[1.25rem] font-medium text-anthracite mb-1">Nathalie Ferrand</h3>
+          <p class="font-body text-[0.68rem] uppercase tracking-[0.18em] text-bordeaux mb-3">Clercs &amp; Rédaction des actes</p>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed">Notaire clerc diplômée, Nathalie assure la rédaction et la vérification de tous les actes avec une précision exemplaire.</p>
+        </div>
+
+        <div class="reveal" style="animation-delay:.2s">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-[1.25rem] font-medium text-anthracite mb-1">Camille Roux</h3>
+          <p class="font-body text-[0.68rem] uppercase tracking-[0.18em] text-bordeaux mb-3">Gestion administrative</p>
+          <p class="font-body text-sm text-anthracite/55 leading-relaxed">Pilier administratif de l'étude, Camille gère les formalités, bordereaux et comptabilité des dossiers avec rigueur.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-etude -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  PAGE 4 — TARIFS                                                  -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-tarifs" class="page">
+
+  <div class="bg-creme border-b border-beige py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-5 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Informations pratiques</span></div>
+      <h1 class="section-h1 font-display font-light text-anthracite reveal" style="font-size:clamp(2.5rem,5.5vw,5rem);line-height:1.05;">
+        Transparence<br><em class="text-bordeaux not-italic">et clarté</em>
+      </h1>
+      <p class="font-body text-[1.05rem] text-anthracite/55 mt-6 max-w-[50ch] leading-relaxed reveal">Les honoraires notariaux sont réglementés par l'État. Nous vous expliquons comment ils se calculent.</p>
+    </div>
+  </div>
+
+  <!-- Explication + Tableau -->
+  <div class="bg-taupe py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 items-start">
+
+      <div class="reveal">
+        <h2 class="font-display text-3xl font-light text-anthracite mb-6">Les émoluments réglementés</h2>
+        <div class="space-y-4 font-body text-[0.95rem] text-anthracite/62 leading-relaxed">
+          <p>En France, les honoraires du notaire pour les actes courants (vente immobilière, succession, donation) sont fixés par décret gouvernemental. Ils ne varient pas d'une étude à l'autre : vous payez le même tarif que vous vous adressiez à nous ou à tout autre notaire de France.</p>
+          <p>Ces émoluments sont calculés en pourcentage de la valeur de l'acte, selon un barème dégressif. À ces émoluments s'ajoutent les débours (frais engagés pour votre compte : extraits cadastraux, publicité foncière, taxes) et la TVA.</p>
+          <p>Seuls les actes ne relevant pas du monopole notarial font l'objet d'honoraires librement fixés, dont nous vous informons par devis préalable et gratuit.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="animation-delay:.14s">
+        <h2 class="font-display text-3xl font-light text-anthracite mb-6">Fourchettes indicatives</h2>
+        <div class="tbl-wrap border border-beige overflow-hidden">
+          <table class="w-full border-collapse" style="min-width:380px;">
+            <thead>
+              <tr class="bg-bordeaux">
+                <th class="font-body text-[0.68rem] uppercase tracking-[0.18em] text-creme/80 text-left px-5 py-3.5 font-medium">Prestation</th>
+                <th class="font-body text-[0.68rem] uppercase tracking-[0.18em] text-creme/80 text-right px-5 py-3.5 font-medium whitespace-nowrap">Fourchette indicative</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-beige bg-creme hover:bg-taupe transition-colors duration-200"><td class="font-body text-sm text-anthracite px-5 py-3.5">Acte de vente (200 000 €)</td><td class="font-body text-sm text-bordeaux font-medium text-right px-5 py-3.5 whitespace-nowrap">7 000 – 9 000 €</td></tr>
+              <tr class="border-b border-beige bg-creme hover:bg-taupe transition-colors duration-200"><td class="font-body text-sm text-anthracite px-5 py-3.5">Succession (patrimoine moyen)</td><td class="font-body text-sm text-bordeaux font-medium text-right px-5 py-3.5 whitespace-nowrap">1 500 – 4 000 €</td></tr>
+              <tr class="border-b border-beige bg-creme hover:bg-taupe transition-colors duration-200"><td class="font-body text-sm text-anthracite px-5 py-3.5">Donation immobilière</td><td class="font-body text-sm text-bordeaux font-medium text-right px-5 py-3.5 whitespace-nowrap">2 000 – 5 000 €</td></tr>
+              <tr class="border-b border-beige bg-creme hover:bg-taupe transition-colors duration-200"><td class="font-body text-sm text-anthracite px-5 py-3.5">Contrat de mariage</td><td class="font-body text-sm text-bordeaux font-medium text-right px-5 py-3.5 whitespace-nowrap">400 – 700 €</td></tr>
+              <tr class="border-b border-beige bg-creme hover:bg-taupe transition-colors duration-200"><td class="font-body text-sm text-anthracite px-5 py-3.5">PACS avec convention</td><td class="font-body text-sm text-bordeaux font-medium text-right px-5 py-3.5 whitespace-nowrap">200 – 350 €</td></tr>
+              <tr class="bg-creme hover:bg-taupe transition-colors duration-200"><td class="font-body text-sm text-anthracite px-5 py-3.5">Testament authentique</td><td class="font-body text-sm text-bordeaux font-medium text-right px-5 py-3.5 whitespace-nowrap">180 – 300 €</td></tr>
+            </tbody>
+          </table>
+          <div class="bg-taupe px-5 py-3 border-t border-beige">
+            <p class="font-body text-[10px] text-anthracite/40 italic">* Tarifs indicatifs TTC, hors débours et taxes. Devis gratuit sur demande.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Documents -->
+  <div class="bg-creme border-y border-beige py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-4 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Préparer votre dossier</span></div>
+      <h2 class="font-display text-4xl font-light text-anthracite mb-14 reveal">Documents à préparer</h2>
+      <div class="grid sm:grid-cols-3 gap-10">
+
+        <div class="reveal">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-xl font-medium text-anthracite mb-4">Achat / Vente</h3>
+          <ul class="space-y-2.5">
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Pièce d'identité valide</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Livret de famille ou acte de naissance</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Titre de propriété actuel</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Diagnostics immobiliers obligatoires</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Offre de prêt bancaire acceptée</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Dernière taxe foncière</li>
+          </ul>
+        </div>
+
+        <div class="reveal" style="animation-delay:.1s">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-xl font-medium text-anthracite mb-4">Succession</h3>
+          <ul class="space-y-2.5">
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Acte de décès du défunt</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Livret de famille du défunt</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Testament, s'il en existe un</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Relevés bancaires au jour du décès</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Titres de propriété des biens</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Liste des dettes connues</li>
+          </ul>
+        </div>
+
+        <div class="reveal" style="animation-delay:.2s">
+          <div class="rule mb-5"></div>
+          <h3 class="font-display text-xl font-medium text-anthracite mb-4">Donation</h3>
+          <ul class="space-y-2.5">
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Pièces d'identité donateur &amp; donataire</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Actes de naissance récents</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Titre de propriété du bien donné</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Diagnostics si bien immobilier</li>
+            <li class="flex gap-2.5 font-body text-sm text-anthracite/60 leading-snug"><span class="text-bordeaux shrink-0">—</span>Justificatif de valeur estimée</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="bg-taupe py-24">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-4 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Questions fréquentes</span></div>
+      <h2 class="font-display text-4xl font-light text-anthracite mb-12 reveal">Vos questions, nos réponses</h2>
+
+      <div class="border-y border-beige divide-y divide-beige reveal">
+
+        <div class="py-6 cursor-pointer select-none" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between gap-6">
+            <h3 class="font-display text-[1.15rem] font-medium text-anthracite">Combien coûte un acte de vente immobilière ?</h3>
+            <span class="faq-plus">+</span>
+          </div>
+          <div class="faq-body">
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed pt-4">Pour un bien vendu 200&nbsp;000&nbsp;€, les frais de notaire représentent entre 7&nbsp;% et 8&nbsp;% du prix d'achat (14&nbsp;000 – 16&nbsp;000&nbsp;€). Ce montant comprend les émoluments du notaire (~1&nbsp;%, réglementés), les droits d'enregistrement perçus pour l'État (5,80&nbsp;%) et les débours. Pour un logement neuf, les frais sont réduits à environ 2–3&nbsp;%.</p>
+          </div>
+        </div>
+
+        <div class="py-6 cursor-pointer select-none" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between gap-6">
+            <h3 class="font-display text-[1.15rem] font-medium text-anthracite">Faut-il un notaire pour un PACS ?</h3>
+            <span class="faq-plus">+</span>
+          </div>
+          <div class="faq-body">
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed pt-4">Non, le PACS simple peut être enregistré en mairie gratuitement. Cependant, si vous souhaitez établir une convention patrimoniale spécifique ou si elle porte sur des biens immobiliers, l'intervention d'un notaire est fortement recommandée. Nous vous guidons vers la solution la mieux adaptée à votre situation.</p>
+          </div>
+        </div>
+
+        <div class="py-6 cursor-pointer select-none" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between gap-6">
+            <h3 class="font-display text-[1.15rem] font-medium text-anthracite">Quel est le délai pour régler une succession ?</h3>
+            <span class="faq-plus">+</span>
+          </div>
+          <div class="faq-body">
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed pt-4">La déclaration doit être déposée dans les 6 mois suivant le décès. En pratique, le règlement complet prend entre 6 et 18 mois selon la complexité : nombre d'héritiers, nature des biens, présence d'un testament, biens à l'étranger. Nous vous communiquons un calendrier prévisionnel précis dès le premier rendez-vous.</p>
+          </div>
+        </div>
+
+        <div class="py-6 cursor-pointer select-none" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between gap-6">
+            <h3 class="font-display text-[1.15rem] font-medium text-anthracite">Puis-je consulter un notaire avant de signer un compromis ?</h3>
+            <span class="faq-plus">+</span>
+          </div>
+          <div class="faq-body">
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed pt-4">Absolument, et nous vous y encourageons vivement. Consulter un notaire avant de signer tout avant-contrat vous permet de bénéficier d'un conseil indépendant, de vérifier les clauses suspensives et d'anticiper les problèmes juridiques (servitudes, hypothèques, urbanisme).</p>
+          </div>
+        </div>
+
+        <div class="py-6 cursor-pointer select-none" onclick="toggleFaq(this)">
+          <div class="flex items-center justify-between gap-6">
+            <h3 class="font-display text-[1.15rem] font-medium text-anthracite">Comment fonctionne la signature électronique ?</h3>
+            <span class="faq-plus">+</span>
+          </div>
+          <div class="faq-body">
+            <p class="font-body text-sm text-anthracite/58 leading-relaxed pt-4">Depuis 2018, les notaires peuvent réaliser des actes authentiques électroniques (AAE). L'acte est signé sur tablette dédiée, en présence du notaire. La valeur juridique est identique à l'acte papier. Pour certains actes simples, la comparution à distance est possible via visioconférence sécurisée, sur accord préalable.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-tarifs -->
+
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--  PAGE 5 — CONTACT                                                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="bg-creme border-b border-beige py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-3 mb-5 reveal"><span class="rule"></span><span class="font-body text-[10px] uppercase tracking-[0.3em] text-bordeaux">Nous écrire</span></div>
+      <h1 class="section-h1 font-display font-light text-anthracite reveal" style="font-size:clamp(2.5rem,5.5vw,5rem);line-height:1.05;">
+        Contactez<br><em class="text-bordeaux not-italic">l'Étude</em>
+      </h1>
+    </div>
+  </div>
+
+  <div class="bg-taupe py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Infos -->
+      <div class="reveal">
+        <h2 class="font-display text-3xl font-light text-anthracite mb-8">L'étude</h2>
+
+        <div class="space-y-7 mb-10">
+          <div class="flex gap-4 items-start">
+            <div class="ico shrink-0 mt-0.5"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <p class="f-label">Adresse</p>
+              <p class="font-body text-sm text-anthracite/68 leading-relaxed">14, cours de l'Intendance<br>33000 Bordeaux Centre</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="ico shrink-0 mt-0.5"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <p class="f-label">Téléphone</p>
+              <p class="font-body text-sm text-anthracite/68">+33 (0)5 56 44 87 23</p>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="ico shrink-0 mt-0.5"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <p class="f-label">Email</p>
+              <p class="font-body text-sm text-anthracite/68">contact@blanchard-dupre-notaires.fr</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horaires -->
+        <div class="border-t border-beige pt-8 mb-8">
+          <h3 class="font-display text-2xl font-light text-anthracite mb-5">Horaires d'ouverture</h3>
+          <div class="space-y-3 divide-y divide-beige">
+            <div class="flex justify-between font-body text-sm pb-3">
+              <span class="text-anthracite/55">Lundi — Vendredi</span>
+              <span class="text-anthracite font-medium">8h30 – 12h30 · 14h – 18h</span>
+            </div>
+            <div class="flex justify-between font-body text-sm py-3">
+              <span class="text-anthracite/55">Samedi</span>
+              <span class="text-anthracite font-medium">9h – 12h (sur rendez-vous)</span>
+            </div>
+            <div class="flex justify-between font-body text-sm pt-3">
+              <span class="text-anthracite/55">Dimanche &amp; jours fériés</span>
+              <span class="text-anthracite/35">Fermé</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RGPD note -->
+        <div class="border border-beige bg-creme p-5 flex gap-3">
+          <svg class="shrink-0 mt-0.5" width="15" height="15" fill="none" stroke="#8B3A3A" stroke-width="1" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <p class="font-body text-sm italic text-anthracite/55 leading-relaxed">Vos informations sont traitées avec la plus stricte confidentialité, conformément au secret professionnel notarial et au RGPD.</p>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="bg-creme border border-beige p-8 lg:p-10 reveal" style="animation-delay:.14s">
+        <h2 class="font-display text-2xl font-light text-anthracite mb-8">Envoyer un message</h2>
+
+        <form id="contact-form" onsubmit="submitForm(event)" class="space-y-5" novalidate>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label class="f-label">Nom</label>
+              <input type="text" class="f-input" placeholder="Dupont" required>
+            </div>
+            <div>
+              <label class="f-label">Prénom</label>
+              <input type="text" class="f-input" placeholder="Jean" required>
+            </div>
+          </div>
+
+          <div>
+            <label class="f-label">Adresse email</label>
+            <input type="email" class="f-input" placeholder="jean.dupont@exemple.fr" required>
+          </div>
+
+          <div>
+            <label class="f-label">Téléphone <span class="normal-case tracking-normal font-normal text-anthracite/30">(optionnel)</span></label>
+            <input type="tel" class="f-input" placeholder="+33 6 12 34 56 78">
+          </div>
+
+          <div>
+            <label class="f-label">Objet de la demande</label>
+            <select class="f-input" required>
+              <option value="" disabled selected>Choisir un domaine</option>
+              <option value="immobilier">Immobilier</option>
+              <option value="succession">Succession &amp; Héritage</option>
+              <option value="famille">Famille &amp; Mariage</option>
+              <option value="entreprise">Entreprise &amp; Cession</option>
+              <option value="autre">Autre demande</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="f-label">Message</label>
+            <textarea class="f-input" rows="5" placeholder="Décrivez brièvement votre situation..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-bx w-full" style="display:flex;">Envoyer le message</button>
+
+        </form>
+
+        <div id="form-success" class="hidden mt-6 border border-beige bg-taupe p-6 text-center">
+          <div class="rule mx-auto mb-4"></div>
+          <p class="font-display text-xl text-anthracite">Message envoyé.</p>
+          <p class="font-body text-sm text-anthracite/50 mt-1">Nous vous répondrons sous 24 heures ouvrées.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /page-contact -->
+
+</main>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="bg-anthracite text-creme">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16">
+    <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-creme/10">
+
+      <div>
+        <div class="font-display text-[1.4rem] mb-2">
+          <span class="italic font-light">Blanchard</span><span class="text-bordeaux mx-1">&amp;</span><span class="italic font-light">Dupré</span>
+        </div>
+        <div class="font-body text-[8.5px] uppercase tracking-[0.24em] text-creme/28 mb-5">Notaires Associés · Bordeaux</div>
+        <p class="font-body text-sm text-creme/42 leading-relaxed max-w-[34ch]">Officiers publics ministériels au service de vos actes les plus importants depuis 1998.</p>
+      </div>
+
+      <div>
+        <h4 class="font-body text-[9px] uppercase tracking-[0.28em] text-creme/28 mb-6">Navigation</h4>
+        <div class="space-y-3">
+          <button onclick="nav('accueil')"    class="block font-body text-sm text-creme/45 hover:text-creme transition-colors duration-200">Accueil</button>
+          <button onclick="nav('expertises')" class="block font-body text-sm text-creme/45 hover:text-creme transition-colors duration-200">Nos expertises</button>
+          <button onclick="nav('etude')"      class="block font-body text-sm text-creme/45 hover:text-creme transition-colors duration-200">L'Étude</button>
+          <button onclick="nav('tarifs')"     class="block font-body text-sm text-creme/45 hover:text-creme transition-colors duration-200">Tarifs &amp; Informations</button>
+          <button onclick="nav('contact')"    class="block font-body text-sm text-creme/45 hover:text-creme transition-colors duration-200">Contact</button>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-body text-[9px] uppercase tracking-[0.28em] text-creme/28 mb-6">Coordonnées</h4>
+        <div class="space-y-3 font-body text-sm text-creme/45">
+          <p>14, cours de l'Intendance<br>33000 Bordeaux Centre</p>
+          <p>+33 (0)5 56 44 87 23</p>
+          <p>contact@blanchard-dupre-notaires.fr</p>
+          <p class="text-creme/25 text-[0.78rem] pt-1">Lun–Ven 8h30–18h · Sam 9h–12h</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-8">
+      <p class="font-body text-[11px] text-creme/22">&copy; <span id="yr"></span> Étude Notariale Blanchard &amp; Dupré. Tous droits réservés.</p>
+      <div class="flex gap-6">
+        <a href="#" class="font-body text-[11px] text-creme/22 hover:text-creme/50 transition-colors">Mentions légales</a>
+        <a href="#" class="font-body text-[11px] text-creme/22 hover:text-creme/50 transition-colors">Confidentialité</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ SCRIPTS ═══════════════════════════════ -->
+<script>
+  // ── Year ──────────────────────────────────────────────────────────
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // ── SPA state ─────────────────────────────────────────────────────
+  let currentPage = 'accueil';
+
+  function nav(page) {
+    if (page === currentPage) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+
+    // Hide current, show new
+    document.getElementById('page-' + currentPage).classList.remove('active');
+    document.getElementById('page-' + page).classList.add('active');
+
+    // Prep reveal elements on new page (GSAP sets them, not CSS)
+    gsap.set('#page-' + page + ' .reveal', { opacity: 0, y: 28 });
+
+    // Nav active state
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const nl = document.getElementById('nl-' + page);
+    if (nl) nl.classList.add('active');
+
+    currentPage = page;
+    window.scrollTo({ top: 0 });
+
+    // Small timeout so page is visible before triggering
+    requestAnimationFrame(() => requestAnimationFrame(initReveal));
+  }
+
+  // ── Mobile menu ───────────────────────────────────────────────────
+  let menuOpen = false;
+  function toggleMenu() {
+    menuOpen = !menuOpen;
+    const m = document.getElementById('mob-menu');
+    m.style.display = menuOpen ? 'block' : 'none';
+    // Animate hamburger → X
+    const h1 = document.getElementById('hb1');
+    const h2 = document.getElementById('hb2');
+    if (menuOpen) {
+      h1.style.transform = 'translateY(3.5px) rotate(45deg)'; h1.style.width = '24px';
+      h2.style.transform = 'translateY(-3.5px) rotate(-45deg)'; h2.style.width = '24px';
+    } else {
+      h1.style.transform = ''; h2.style.transform = '';
+      h1.style.width = '24px'; h2.style.width = '16px';
+    }
+  }
+  function closeMenu() {
+    menuOpen = false;
+    document.getElementById('mob-menu').style.display = 'none';
+    document.getElementById('hb1').style.transform = '';
+    document.getElementById('hb2').style.transform = '';
+    document.getElementById('hb2').style.width = '16px';
+  }
+
+  // ── FAQ ───────────────────────────────────────────────────────────
+  function toggleFaq(item) {
+    const body = item.querySelector('.faq-body');
+    const plus = item.querySelector('.faq-plus');
+    const isOpen = body.classList.contains('open');
+    document.querySelectorAll('.faq-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.faq-plus').forEach(p => p.classList.remove('open'));
+    if (!isOpen) { body.classList.add('open'); plus.classList.add('open'); }
+  }
+
+  // ── Contact form ──────────────────────────────────────────────────
+  function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('contact-form');
+    const success = document.getElementById('form-success');
+    gsap.to(form, { opacity: 0, y: -8, duration: 0.35, ease: 'power2.in', onComplete: () => {
+      form.style.display = 'none';
+      success.classList.remove('hidden');
+      gsap.fromTo(success, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+    }});
+  }
+
+  // ── GSAP setup ────────────────────────────────────────────────────
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initReveal() {
+    ScrollTrigger.getAll().forEach(t => t.kill());
+
+    gsap.utils.toArray('.page.active .reveal').forEach(el => {
+      const delay = parseFloat(el.getAttribute('style')?.match(/animation-delay\s*:\s*([\d.]+)/)?.[1] || 0);
+      gsap.fromTo(el,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', delay,
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+  }
+
+  // Initial page: set first, then animate
+  gsap.set('#page-accueil .reveal', { opacity: 0, y: 28 });
+  document.getElementById('nl-accueil').classList.add('active');
+
+  // Hero items animate on load (above fold, no scroll trigger needed)
+  gsap.to('#page-accueil .reveal', {
+    opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', stagger: 0.1, delay: 0.15
+  });
+
+  initReveal();
+
+  // ── Nav scroll shadow ─────────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    document.getElementById('site-header').style.boxShadow =
+      window.scrollY > 30 ? '0 2px 24px rgba(44,44,44,0.07)' : 'none';
+  }, { passive: true });
+</script>
+</body>
+</html>
